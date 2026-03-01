@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::selection { background-color: rgba(99, 102, 241, 0.3); color: #fff; }
+  body { @apply bg-surface-950 text-surface-200 antialiased; }
+  *:focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium text-sm transition-all duration-150 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none cursor-pointer select-none; }
+  .btn-primary { @apply btn px-4 py-2 bg-brand-600 text-white hover:bg-brand-500 hover:shadow-glow; }
+  .btn-secondary { @apply btn px-4 py-2 bg-surface-800 text-surface-200 ring-1 ring-surface-700 hover:bg-surface-700 hover:ring-surface-600; }
+  .btn-ghost { @apply btn px-3 py-2 text-surface-400 hover:text-surface-200 hover:bg-surface-800; }
+  .btn-accent { @apply btn px-4 py-2 bg-accent-600/10 text-accent-400 ring-1 ring-accent-600/20 hover:bg-accent-600/20 hover:ring-accent-500/30; }
+  .btn-danger { @apply btn px-3 py-2 text-red-400 hover:bg-red-500/10 hover:text-red-300; }
+  .btn-icon { @apply btn p-2 text-surface-400 hover:text-surface-200 hover:bg-surface-800 rounded-lg; }
+
+  .input { @apply w-full px-3.5 py-2.5 rounded-lg text-sm bg-surface-900 text-surface-100 ring-1 ring-surface-700 placeholder:text-surface-500 focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:bg-surface-900 transition-all duration-200; }
+  .textarea { @apply input min-h-[100px] resize-y leading-relaxed; }
+  .select { @apply input appearance-none pr-10 bg-no-repeat bg-[length:16px] bg-[right_12px_center]; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2371717a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+  .label { @apply block text-xs font-medium text-surface-400 mb-1.5 uppercase tracking-wider; }
+
+  .card { @apply bg-surface-900 rounded-xl ring-1 ring-surface-800 p-5 transition-all duration-200; }
+  .card-hover { @apply card hover:ring-surface-700 hover:shadow-elevated cursor-pointer; }
+  .card-interactive { @apply card-hover active:scale-[0.99]; }
+
+  .badge { @apply inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full; }
+  .badge-brand { @apply badge bg-brand-500/10 text-brand-400 ring-1 ring-brand-500/20; }
+  .badge-accent { @apply badge bg-accent-500/10 text-accent-400 ring-1 ring-accent-500/20; }
+  .badge-muted { @apply badge bg-surface-800 text-surface-400 ring-1 ring-surface-700; }
+
+  .divider { @apply border-t border-surface-800; }
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* ── Resume Preview (matches ResumePreview.tsx classes) ── */
+.preview-page {
+  @apply bg-white text-gray-900 p-6 shadow-elevated rounded-lg;
+  font-family: 'Georgia', serif;
+  font-size: 9pt;
+  line-height: 1.45;
+  min-height: 280px;
+}
+.preview-page h1 { @apply text-xl font-bold text-gray-900 mb-0; line-height: 1.2; }
+.preview-page .subtitle { @apply text-xs text-gray-600 mt-0.5 mb-1; }
+.preview-page .contacts { @apply text-[8pt] text-gray-500 flex flex-wrap gap-x-2 gap-y-0 mb-2; }
+.preview-page .contacts span:not(:last-child)::after { content: '·'; @apply ml-2 text-gray-300; }
+.preview-page .sec-title {
+  @apply text-[8pt] font-bold uppercase tracking-widest text-indigo-700 border-b border-gray-200 pb-0.5 mb-1.5 mt-3;
+}
+.preview-page .entry { @apply mb-2; }
+.preview-page .entry-head { @apply flex justify-between items-baseline gap-2; }
+.preview-page .entry-title { @apply text-[9pt] font-semibold text-gray-800; }
+.preview-page .entry-date { @apply text-[7pt] text-gray-500 shrink-0; }
+.preview-page .entry-sub { @apply text-[8pt] text-gray-500; }
+.preview-page .entry-desc { @apply text-[8pt] text-gray-700 leading-snug; }
+.preview-page .skill-pills { @apply flex flex-wrap gap-1; }
+.preview-page .skill-pill {
+  @apply inline-block bg-gray-100 text-gray-700 text-[7pt] px-1.5 py-0.5 rounded;
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: {{ style.get('margin_top', 0.5) }}in {{ style.get('margin_right', 0.6) }}in {{ style.get('margin_bottom', 0.5) }}in {{ style.get('margin_left', 0.6) }}in;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: '{{ style.get("font_family", "Helvetica") }}', 'Helvetica Neue', Arial, sans-serif;
+    font-size: {{ style.get('font_size', 11) }}px;
+    line-height: {{ style.get('line_height', 1.4) }};
+    color: {{ style.get('color_text', '#333333') }};
+  }
+  .header { text-align: center; margin-bottom: 16px; border-bottom: 2px solid {{ style.get('color_accent', '#16213e') }}; padding-bottom: 12px; }
+  .header h1 { font-size: 24px; color: {{ style.get('color_primary', '#1a1a2e') }}; letter-spacing: 1px; margin-bottom: 4px; }
+  .header .title { font-size: 14px; color: {{ style.get('color_accent', '#16213e') }}; margin-bottom: 6px; }
+  .header .contact { font-size: 9px; color: #666; }
+  .header .contact span { margin: 0 6px; }
+  .section { margin-bottom: {{ style.get('section_spacing', 14) }}px; }
+  .section-title { font-size: 13px; font-weight: 700; color: {{ style.get('color_primary', '#1a1a2e') }}; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid #ddd; padding-bottom: 3px; margin-bottom: 8px; }
+  .entry { margin-bottom: 10px; }
+  .entry-header { display: flex; justify-content: space-between; align-items: baseline; }
+  .entry-title { font-weight: 700; font-size: 11px; }
+  .entry-subtitle { font-size: 10px; color: #555; font-style: italic; }
+  .entry-date { font-size: 9px; color: #888; white-space: nowrap; }
+  .entry-description { font-size: 10.5px; margin-top: 3px; }
+  ul.highlights { margin: 4px 0 0 16px; padding: 0; }
+  ul.highlights li { font-size: 10.5px; margin-bottom: 2px; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag { background: #f0f0f0; padding: 2px 8px; border-radius: 3px; font-size: 9.5px; }
+  .two-col { display: flex; gap: 20px; }
+  .two-col > div { flex: 1; }
+  a { color: {{ style.get('color_accent', '#16213e') }}; text-decoration: none; }
+</style>
+</head>
+<body>
+  {% set pi = resume.get('personal_info', {}) %}
+  <div class="header">
+    <h1>{{ pi.get('first_name', '') }} {{ pi.get('last_name', '') }}</h1>
+    {% if pi.get('title') %}<div class="title">{{ pi.title }}</div>{% endif %}
+    <div class="contact">
+      {% if pi.get('email') %}<span>{{ pi.email }}</span>{% endif %}
+      {% if pi.get('phone') %}<span>{{ pi.phone }}</span>{% endif %}
+      {% if pi.get('location') %}<span>{{ pi.location }}</span>{% endif %}
+      {% if pi.get('linkedin') %}<span>{{ pi.linkedin }}</span>{% endif %}
+      {% if pi.get('website') %}<span>{{ pi.website }}</span>{% endif %}
+      {% if pi.get('github') %}<span>{{ pi.github }}</span>{% endif %}
+    </div>
+  </div>
+
+  {% if resume.get('summary') %}
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <p class="entry-description">{{ resume.summary }}</p>
+  </div>
+  {% endif %}
+
+  {% if resume.get('experience') %}
+  <div class="section">
+    <div class="section-title">Experience</div>
+    {% for exp in resume.experience %}
+    <div class="entry">
+      <div class="entry-header">
+        <div>
+          <span class="entry-title">{{ exp.get('position', '') }}</span>
+          <span class="entry-subtitle"> | {{ exp.get('company', '') }}{% if exp.get('location') %}, {{ exp.location }}{% endif %}</span>
+        </div>
+        <span class="entry-date">{{ exp.get('start_date', '') }} – {{ exp.get('end_date', 'Present') }}</span>
+      </div>
+      {% if exp.get('description') %}<p class="entry-description">{{ exp.description }}</p>{% endif %}
+      {% if exp.get('highlights') %}
+      <ul class="highlights">
+        {% for h in exp.highlights %}<li>{{ h }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if resume.get('education') %}
+  <div class="section">
+    <div class="section-title">Education</div>
+    {% for edu in resume.education %}
+    <div class="entry">
+      <div class="entry-header">
+        <div>
+          <span class="entry-title">{{ edu.get('degree', '') }}{% if edu.get('field_of_study') %} in {{ edu.field_of_study }}{% endif %}</span>
+          <span class="entry-subtitle"> | {{ edu.get('institution', '') }}</span>
+        </div>
+        <span class="entry-date">{{ edu.get('start_date', '') }} – {{ edu.get('end_date', '') }}</span>
+      </div>
+      {% if edu.get('gpa') %}<p class="entry-description">GPA: {{ edu.gpa }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if resume.get('skills') %}
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+      {% for skill in resume.skills %}
+      <span class="skill-tag">{{ skill.get('name', skill) if skill is mapping else skill }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if resume.get('projects') %}
+  <div class="section">
+    <div class="section-title">Projects</div>
+    {% for proj in resume.projects %}
+    <div class="entry">
+      <span class="entry-title">{{ proj.get('name', '') }}</span>
+      {% if proj.get('url') %} <a href="{{ proj.url }}">[link]</a>{% endif %}
+      {% if proj.get('description') %}<p class="entry-description">{{ proj.description }}</p>{% endif %}
+      {% if proj.get('technologies') %}<p class="entry-description" style="font-style:italic;font-size:9px;">Tech: {{ proj.technologies | join(', ') }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if resume.get('certifications') %}
+  <div class="section">
+    <div class="section-title">Certifications</div>
+    {% for cert in resume.certifications %}
+    <div class="entry">
+      <span class="entry-title">{{ cert.get('name', '') }}</span>
+      <span class="entry-subtitle"> – {{ cert.get('issuer', '') }}</span>
+      {% if cert.get('date') %}<span class="entry-date"> ({{ cert.date }})</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if resume.get('languages') %}
+  <div class="section">
+    <div class="section-title">Languages</div>
+    <div class="skills-grid">
+      {% for lang in resume.languages %}
+      <span class="skill-tag">{{ lang.get('name', lang) if lang is mapping else lang }}{% if lang is mapping and lang.get('proficiency') %} ({{ lang.proficiency }}){% endif %}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if resume.get('awards') %}
+  <div class="section">
+    <div class="section-title">Awards</div>
+    {% for award in resume.awards %}
+    <div class="entry"><span class="entry-title">{{ award.get('name', award) if award is mapping else award }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if resume.get('volunteer') %}
+  <div class="section">
+    <div class="section-title">Volunteer Experience</div>
+    {% for vol in resume.volunteer %}
+    <div class="entry">
+      <span class="entry-title">{{ vol.get('role', vol.get('position', '')) }}</span>
+      <span class="entry-subtitle"> | {{ vol.get('organization', vol.get('company', '')) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</body>
+</html>
